@@ -1,0 +1,362 @@
+/* RESET & BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Inter', -apple-system, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    padding: 25px 20px;
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    color: white;
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.header p {
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+/* STATS */
+.stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #eee;
+}
+
+.stat {
+    text-align: center;
+    flex: 1;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* OPERATION SELECTOR */
+.operation-selector {
+    display: flex;
+    padding: 15px;
+    gap: 10px;
+    background: #f1f8ff;
+}
+
+.op-btn {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #4CAF50;
+    background: white;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #4CAF50;
+}
+
+.op-btn:hover {
+    background: #f0f9f0;
+    transform: translateY(-2px);
+}
+
+.op-btn.active {
+    background: #4CAF50;
+    color: white;
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.2);
+}
+
+/* QUESTION CARD */
+.question-card {
+    padding: 25px;
+}
+
+.question {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.question h2 {
+    font-size: 3.2rem;
+    color: #2c3e50;
+    font-weight: bold;
+    letter-spacing: 3px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* INPUT */
+.answer-input-group {
+    margin: 20px 0;
+}
+
+.answer-input {
+    width: 100%;
+    padding: 18px;
+    font-size: 1.8rem;
+    text-align: center;
+    border: 3px solid #ddd;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: all 0.3s;
+    outline: none;
+}
+
+.answer-input:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+.answer-input:disabled {
+    background: #f5f5f5;
+    color: #777;
+}
+
+/* ACTION BUTTONS */
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.btn {
+    flex: 1;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.btn-check {
+    background: #4CAF50;
+    color: white;
+}
+
+.btn-check:not(:disabled):hover {
+    background: #45a049;
+    transform: translateY(-2px);
+}
+
+.btn-next {
+    background: #2196F3;
+    color: white;
+}
+
+.btn-next:hover {
+    background: #1976D2;
+    transform: translateY(-2px);
+}
+
+/* RESULT */
+.result {
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+    text-align: center;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.result.correct {
+    background: #d4edda;
+    border: 2px solid #c3e6cb;
+    color: #155724;
+}
+
+.result.wrong {
+    background: #f8d7da;
+    border: 2px solid #f5c6cb;
+    color: #721c24;
+}
+
+.result-correct p {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.result-wrong p {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.correct-answer {
+    font-size: 1.1rem;
+}
+
+.correct-answer strong {
+    font-size: 1.4rem;
+    background: white;
+    padding: 5px 15px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-left: 8px;
+}
+
+/* CONTROL BUTTONS */
+.control-buttons {
+    display: flex;
+    gap: 15px;
+    padding: 0 25px 25px;
+}
+
+.btn-control {
+    flex: 1;
+    padding: 14px;
+    border: 2px solid #ddd;
+    background: white;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-control:hover {
+    background: #f8f9fa;
+    transform: translateY(-2px);
+}
+
+.btn-control.reset {
+    border-color: #ff9800;
+    color: #ff9800;
+}
+
+.btn-control.reset:hover {
+    background: #fff3e0;
+}
+
+/* INSTRUCTIONS */
+.instructions {
+    background: #e3f2fd;
+    padding: 20px;
+    margin: 0 25px 25px;
+    border-radius: 12px;
+    border-left: 5px solid #2196F3;
+}
+
+.instructions p {
+    color: #0d47a1;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.instructions ul {
+    list-style: none;
+    padding-left: 20px;
+}
+
+.instructions li {
+    margin: 8px 0;
+    color: #1565c0;
+    position: relative;
+    padding-left: 25px;
+    line-height: 1.5;
+}
+
+.instructions li:before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    font-size: 1.5rem;
+    color: #2196F3;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-size: 0.9rem;
+    border-top: 1px solid #eee;
+    background: #f8f9fa;
+}
+
+/* RESPONSIVE */
+@media (max-width: 520px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        border-radius: 15px;
+    }
+    
+    .question h2 {
+        font-size: 2.5rem;
+    }
+    
+    .answer-input {
+        font-size: 1.5rem;
+        padding: 15px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .control-buttons {
+        flex-direction: column;
+    }
+    
+    .instructions {
+        margin: 0 15px 15px;
+    }
+}
